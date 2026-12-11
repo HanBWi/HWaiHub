@@ -624,3 +624,67 @@ a.ref-client--link:hover, a.ref-client--link:focus-visible { background: rgba(24
 .ref-ui-btn { font-size: .72rem; padding: .4rem .9rem; }
 .ref-sc-visual > .ref-chips { max-width: 500px; }
 @media (max-width: 560px) { .ref-ui-ph li { grid-template-columns: 2.3rem minmax(0, 1fr) auto; } .ref-ph-ico { width: 2.3rem; height: 2.3rem; } .ref-ui-ph::before { left: 1.15rem; } }
+
+/* Zertifizierungen (partials/certificates.njk) */
+.certs-home ul, .certs-col ul { list-style: none; margin: 0; padding: 0; }
+.certs-home li, .certs-col li { display: flex; align-items: center; gap: .85rem; }
+.certs-mark { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: #fffdf8; box-shadow: 0 0 0 1px #B8862A, 0 0 0 4px rgba(184, 134, 42, .16); font-size: .55rem; font-weight: 700; color: #2B1C10; }
+.certs-mark img { width: 1.1rem; height: 1.1rem; object-fit: contain; border-radius: 3px; }
+.certs-t { display: grid; gap: .15rem; }
+.certs-t b { font-family: var(--font-serif); font-weight: 600; font-size: 1.08rem; line-height: 1.2; }
+.certs-t small { font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold-text); }
+
+/* Startseite: feine Liste zwischen zwei Goldlinien */
+.certs-home { margin: 1.5rem 0 1.7rem; padding: 1.1rem 0 1.25rem; border-top: 1px solid rgba(184, 134, 42, .45); border-bottom: 1px solid rgba(184, 134, 42, .45); }
+.certs-k { margin: 0 0 .95rem; font-size: .68rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--color-gold-text); }
+.certs-home ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+
+/* Über HWaiHub: dunkles Band mit drei Spalten */
+.certs-band { position: relative; color: #F6ECD2; background: radial-gradient(120% 100% at 85% 0%, #523821 0%, #2B1C10 55%, #1b1008 100%); }
+.certs-band::before, .certs-band::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--nx-foil); }
+.certs-band::before { top: 0; } .certs-band::after { bottom: 0; }
+main .certs-band .section-label { color: #F3D88A; }
+main .certs-band .sec-title { color: #FBF4E0; }
+main .certs-band .sec-title em { color: #F3D88A; background: none; }
+.certs-lead { margin: .4rem 0 0; color: rgba(246, 236, 210, .72); }
+.certs-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.8rem; border-top: 1px solid rgba(243, 216, 138, .3); }
+.certs-col { padding: 1.8rem 2rem 0; border-left: 1px solid rgba(243, 216, 138, .18); }
+.certs-col:first-child { padding-left: 0; border-left: 0; } .certs-col:last-child { padding-right: 0; }
+.certs-col h3 { margin: 0 0 1.5rem; font-family: var(--font-sans, inherit); font-size: .7rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #F3D88A; }
+.certs-col ul { display: grid; gap: 1.5rem; }
+.certs-col .certs-t b { color: #FBF4E0; font-size: 1.14rem; }
+.certs-col .certs-t small { color: #CBA85A; }
+.certs-col .certs-mark { box-shadow: 0 0 0 1px #F3D88A, 0 0 0 4px rgba(243, 216, 138, .14); }
+@media (max-width: 860px) { .certs-cols { grid-template-columns: 1fr; } .certs-col, .certs-col:first-child, .certs-col:last-child { padding: 1.6rem 0; border-left: 0; border-bottom: 1px solid rgba(243, 216, 138, .18); } .certs-col:last-child { border-bottom: 0; padding-bottom: 0; } }
+@media (max-width: 560px) { .certs-home ul { grid-template-columns: 1fr; } }
+main section.certs-band .section-label { color: #F3D88A !important; }
+
+/* Sprachwechsel direkt in der mobilen Kopfzeile */
+.sh-mlang { display: none; }
+@media (max-width: 1180px) {
+  .sh-mlang { display: inline-flex; align-items: center; justify-content: center; flex: none; margin-left: auto; min-width: 44px; height: 44px; text-decoration: none; }
+  .sh-mlang span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: #F3D88A; border: 1px solid rgba(243, 216, 138, .55); }
+  .sh-mlang + .sh-mcta { margin-left: 0; }
+}
+@media (max-width: 420px) { .sh-inner { gap: .4rem; padding-left: .8rem; padding-right: .6rem; } .sh-mcta { padding: .45rem .65rem; } }
+/* Schmale Handys: Logo, Sprache, Button und Menü müssen in eine Zeile passen */
+@media (max-width: 420px) { .sh-inner { gap: .3rem; padding-right: .4rem; } .sh-mlang { min-width: 38px; } .sh-burger { width: 40px; } .sh-mcta.sh-mcta { padding: .45rem .55rem; font-size: .74rem; } }
+@media (max-width: 360px) { .sh-inner .hw-logo-text { display: none; } }
+
+/* Sprachumschalter als Gold-Medaillon (Handy-Kopfzeile und Desktop-Pille) */
+@media (max-width: 1180px) {
+  .sh-mlang span { position: relative; width: 38px; height: 38px; border: 1.5px solid transparent;
+    background: radial-gradient(circle at 32% 24%, #5a3f26 0%, #2b1c10 55%, #150c05 100%) padding-box,
+      conic-gradient(from 210deg, #8A5A1E, #FBE8A6, #B8862A, #6f4716, #E7C46A, #FFF3C4, #8A5A1E) border-box;
+    box-shadow: 0 0 0 3px rgba(226, 184, 90, .13), 0 3px 10px rgba(0, 0, 0, .45), inset 0 1px 1px rgba(255, 240, 200, .28);
+    font-family: var(--font-serif); font-size: .98rem; font-weight: 700; letter-spacing: .04em; line-height: 1; color: #F3D88A; text-shadow: 0 1px 1px rgba(0, 0, 0, .6); transition: transform .15s, box-shadow .2s; }
+  .sh-mlang span::before { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; border: 1px solid rgba(243, 216, 138, .28); }
+  .sh-mlang:active span { transform: scale(.94); }
+  .sh-mlang:hover span, .sh-mlang:focus-visible span { box-shadow: 0 0 0 4px rgba(226, 184, 90, .24), 0 4px 14px rgba(0, 0, 0, .5), inset 0 1px 1px rgba(255, 240, 200, .28); }
+}
+.ls-dd > .ls-pill { height: 38px; border: 1.5px solid transparent;
+  background: linear-gradient(160deg, #4a3320 0%, #2b1c10 55%, #1a0f07 100%) padding-box,
+    linear-gradient(115deg, #8A5A1E, #FBE8A6 30%, #B8862A 52%, #6f4716 70%, #E7C46A) border-box;
+  box-shadow: 0 0 0 3px rgba(226, 184, 90, .1), inset 0 1px 1px rgba(255, 240, 200, .22); color: #F3D88A; }
+.ls-dd > .ls-pill:hover, .ls-dd[open] > .ls-pill { color: #FFF3C4; box-shadow: 0 0 0 4px rgba(226, 184, 90, .22), inset 0 1px 1px rgba(255, 240, 200, .22); }
+.ls-pill .ls-code { font-family: var(--font-serif); font-size: .98rem; font-weight: 700; letter-spacing: .06em; }
