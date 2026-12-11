@@ -666,6 +666,8 @@ main section.certs-band .section-label { color: #F3D88A !important; }
   .sh-mlang span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: #F3D88A; border: 1px solid rgba(243, 216, 138, .55); }
   .sh-mlang + .sh-mcta { margin-left: 0; }
 }
+/* Bis 560 px hätte der Claim den Menü-Button aus dem Bildschirm geschoben */
+@media (max-width: 560px) { .sh-inner { gap: .35rem; padding-left: .8rem; padding-right: .5rem; } .sh-inner .hw-logo-claim { display: none; } }
 @media (max-width: 420px) { .sh-inner { gap: .4rem; padding-left: .8rem; padding-right: .6rem; } .sh-mcta { padding: .45rem .65rem; } }
 /* Schmale Handys: Logo, Sprache, Button und Menü müssen in eine Zeile passen */
 @media (max-width: 420px) { .sh-inner { gap: .3rem; padding-right: .4rem; } .sh-mlang { min-width: 38px; } .sh-burger { width: 40px; } .sh-mcta.sh-mcta { padding: .45rem .55rem; font-size: .74rem; } }
